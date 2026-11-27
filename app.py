@@ -91,6 +91,7 @@ TEXT = {
         
         "step2": "😴 2. 上一周贪睡数据（可选）",
         "step2_upload": "上传 snooze.csv",
+        "avg_snooze": "平均每日贪睡次数",
         "step2_no_file": "没有上传贪睡数据，默认按 0 次计算。",
         "step3": "📆 3. 规划哪一周",
         "step3_date": "选择周一日期",
@@ -137,6 +138,7 @@ TEXT = {
         
         "step2": "😴 2. Snooze Data (optional)",
         "step2_upload": "Upload snooze.csv",
+        "avg_snooze": "Average Daily Snooze",
         "step2_no_file": "No snooze data. Default to 0.",
         "step3": "📆 3. Planning Week",
         "step3_date": "Select Monday",
@@ -256,7 +258,7 @@ if snooze_file is not None:
     snooze_col = next((c for c in ["snooze_count", "snooze", "贪睡次数"] if c in snooze_df.columns), None)
     if snooze_col:
         avg_snooze = snooze_df[snooze_col].mean()
-        st.metric(t["Average Daily Snooze"], f"{avg_snooze:.2f}")
+        st.metric(t["avg_snooze"], f"{avg_snooze:.2f}")
 else:
     st.info(t["step2_no_file"])
 
